@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* ============================= */
+/*       GLOBAL COLOR THEME      */
+/* ============================= */
+:root {
+  --primary: #00a652;
+  /* Green 600 */
+  --primary-dark: #008544;
+  /* Green 700 */
+  --secondary: #64748b;
+  /* Slate 500 */
+
+  --success: #16a34a;
+  --danger: #dc2626;
+
+  --text-primary: #0f172a;
+  --bg-primary: #ffffff;
+  --mainbg-primary: #f2f3f5;
+
+  /* Scrollbar light */
+  --scroll-thumb: #94a3b8;
+  --scroll-thumb-hover: #64748b;
+  --scroll-track: #e2e8f0;
+}
+
+/* ============================= */
+/*       DARK MODE THEME         */
+/* ============================= */
+.dark {
+  --primary: #00c667;
+  /* Brighter Green for dark mode */
+  --primary-dark: #00a652;
+  /* Main Green */
+
+  --secondary: #94a3b8;
+
+  --text-primary: #f1f5f9;
+  --bg-primary: #1b1f23;
+  /* GitHub-like dark */
+  --mainbg-primary: #000000;
+  /* Full background */
+
+  /* Scrollbar dark mode */
+  --scroll-thumb: #475569;
+  --scroll-thumb-hover: #64748b;
+  --scroll-track: #1e293b;
+}
+
+
+/* ============================= */
+/*       GLOBAL RESET + BODY     */
+/* ============================= */
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Typography */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+a {
+  color: var(--primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+p{
+  font-size: 0.87rem;
+}
+
+span {
+  font-size: 0.75rem;
+}
+
+/* TEXT SELECTION COLOR */
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* Dark override */
+.dark ::selection {
+  background: var(--primary-dark);
+}
+
+.dark ::-moz-selection {
+  background: var(--primary-dark);
+}
+
+/* Logo */
+.login-page .logo-img {
+  @apply block w-[290px] mx-auto;
+}
+
+/* ============================= */
+/*         CONTAINER SIZES       */
+/* ============================= */
+.app-container {
+  @apply mx-auto w-full max-w-[1200px] px-4;
+}
+
+.inner-container {
+  @apply mx-auto w-full max-w-[460px] px-5 py-5 md:w-full md:max-w-none md:px-0 md:py-0 md:mx-0;
+}
+
+.outer-container {
+  @apply md:w-full md:max-w-[1200px] md:px-2 md:py-0 md:mx-auto;
+}
+
+/* ============================= */
+/*          INPUTS               */
+/* ============================= */
+.input-box {
+  @apply border rounded outline-none transition;
+  border-color: var(--secondary);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  width: 100%;
+  font-size: 1rem;
+  padding: 5px 10px;
+}
+
+.input-box::placeholder {
+  color: var(--secondary);
+}
+
+.input-box:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* ============================= */
+/*          BUTTONS              */
+/* ============================= */
+button {
+  width: 100%;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  @apply px-4 py-2 rounded transition active:scale-95;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  @apply px-4 py-2 rounded transition active:scale-95;
+}
+
+.btn-outline:hover {
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg-primary));
+}
+
+.btn-full {
+  @apply w-full block text-center;
+}
+
+/* ============================= */
+/*        CUSTOM SCROLLBAR       */
+/* ============================= */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Firefox Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
