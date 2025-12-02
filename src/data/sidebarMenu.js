@@ -1,5 +1,5 @@
 export const sidebarMenu = [
-  { title: "Find Your Mentor", icon: "👤" },
+  { title: "Find Your Mentor", icon: "👤", url: 'find-mentor' },
   { title: "Articles", icon: "📝" },
   { title: "Event Calendar", icon: "📅" },
   { title: "Internships & Projects", icon: "💼" },

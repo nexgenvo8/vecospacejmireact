@@ -1,35 +1,25 @@
-import { Outlet } from "react-router-dom";
+import TopNavbar from "../components/navbar/TopNavbar";
 import LeftSidebar from "../components/sidebar/LeftSidebar";
 import RightSidebar from "../components/rightbar/RightSidebar";
-import TopNavbar from "../components/navbar/TopNavbar";
+import { Outlet } from "react-router-dom";
 
 export default function DashboardLayout() {
   return (
-    <div className="min-h-screen bg-[var(--mainbg-primary)] text-[var(--text-primary)]">
-
-      
-
-      {/* FULL WIDTH HEADER */}
+    <div className="min-h-screen bg-[var(--mainbg-primary)]">
       <TopNavbar />
 
-      {/* CENTER CONTAINER (LinkedIn style) */}
-      <div className="app-container mt-4 flex gap-4">
-
-        {/* LEFT SIDEBAR */}
-        <div className="hidden md:block">
+      <div className="app-container flex gap-4 mt-4">
+        <div className="hidden md:block w-[260px]">
           <LeftSidebar />
         </div>
 
-        {/* MAIN FEED */}
         <div className="flex-1">
           <Outlet />
         </div>
 
-        {/* RIGHT SIDEBAR */}
-        <div className="hidden lg:block">
+        <div className="hidden lg:block w-[300px]">
           <RightSidebar />
         </div>
-
       </div>
     </div>
   );

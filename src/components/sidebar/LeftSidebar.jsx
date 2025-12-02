@@ -12,8 +12,12 @@ export default function LeftSidebar() {
 
       {/* Menu List */}
       <div className="bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-md px-4 py-5 rounded-xl mb-3">
+
         {sidebarMenu.map((item, index) => (
-          <SidebarItem key={index} title={item.title} icon={item.icon} />
+          <>
+            {console.log(item,"manish")}
+            <SidebarItem key={index} title={item.title} icon={item.icon} url={item.url} />
+          </>
         ))}
       </div>
 
