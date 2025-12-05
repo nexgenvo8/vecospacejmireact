@@ -13,7 +13,11 @@ import SidebarLayout from "../layouts/SidebarLayout";
 import BasicLayout from "../layouts/BasicLayout";
 
 import ProtectedRoute from "./ProtectedRoute";
-import FIndMentor from "../pages/leftSidebarPages/FIndMentor";
+import FIndMentor from "../pages/leftSidebarPages/FindMentor";
+import Articles from "../pages/leftSidebarPages/Articles";
+import EventCalender from "../pages/leftSidebarPages/EventCalender";
+import IntershipAndProject from "../pages/leftSidebarPages/IntershipAndProject";
+import JobOpportunities from "../pages/leftSidebarPages/JobOpportunities";
 
 export default function AppRoutes() {
     return (
@@ -55,6 +59,12 @@ export default function AppRoutes() {
                 }
             >
                 <Route path="/find-mentor" element={<FIndMentor />} />
+                <Route path="/articles" element={<Articles/>}/>
+                
+                <Route  path="/eventcalender" element={<EventCalender/>}/>
+                  <Route  path="/intershipandproject" element={<IntershipAndProject/>}/>
+                  <Route path="job-opportunites" element={<JobOpportunities/>}/>
+                  
                 <Route path="/edit-profile" element={<div>Edit Profile</div>} />
                 <Route path="/resume" element={<div>Resume Page</div>} />
             </Route>
